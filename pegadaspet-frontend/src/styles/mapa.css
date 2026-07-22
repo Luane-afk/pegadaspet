@@ -1,0 +1,275 @@
+/* ========================================
+   MELHORIAS PARA O MAPA - IMAGENS E PULSAÇÃO
+   ======================================== */
+
+/* Container do marcador */
+.pet-map-marker {
+  position: relative;
+  width: 52px;
+  height: 52px;
+  padding: 3px;
+  overflow: hidden;
+  border: 3px solid #ffffff;
+  border-radius: 50% 50% 50% 12px;
+  background: #ffffff;
+  box-shadow: 0 5px 16px rgb(0 0 0 / 25%);
+  transform: rotate(-45deg);
+  transition: all 0.3s ease;
+}
+
+/* Conteúdo interno do marcador */
+.pet-map-marker-content {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 50%;
+  transform: rotate(45deg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Imagem do pet no marcador */
+.pet-marker-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  border-radius: 50%;
+}
+
+/* Placeholder quando não tem imagem */
+.pet-marker-placeholder {
+  font-size: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+}
+
+/* Marcador selecionado - maior e com pulso */
+.pet-map-marker-selected {
+  width: 64px !important;
+  height: 64px !important;
+  border-color: #1f8f6a;
+  box-shadow: 0 8px 24px rgba(31, 143, 106, 0.4);
+  animation: pet-marker-float 2s ease-in-out infinite;
+}
+
+.pet-map-marker-selected .pet-marker-image {
+  border: 2px solid #1f8f6a;
+}
+
+/* Destaque para o primeiro marcador (mesmo sem estar selecionado) */
+.pet-map-marker-highlight {
+  width: 60px !important;
+  height: 60px !important;
+  border-color: #f5a24a;
+  box-shadow: 0 8px 24px rgba(245, 162, 74, 0.35);
+  animation: pet-marker-float 2s ease-in-out infinite;
+}
+
+/* Anel de pulsação */
+.pulse-ring {
+  position: absolute;
+  inset: -6px;
+  border-radius: 50% 50% 50% 12px;
+  border: 3px solid rgba(31, 143, 106, 0.6);
+  pointer-events: none;
+  animation: pulse-ring 2s ease-out infinite;
+  transform: rotate(-45deg);
+}
+
+.pulse-ring::before {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: 50% 50% 50% 12px;
+  border: 3px solid rgba(31, 143, 106, 0.3);
+  animation: pulse-ring 2s ease-out infinite 1s;
+  transform: rotate(-45deg);
+}
+
+@keyframes pulse-ring {
+  0% {
+    opacity: 0.9;
+    transform: rotate(-45deg) scale(0.85);
+  }
+  70% {
+    opacity: 0;
+    transform: rotate(-45deg) scale(1.6);
+  }
+  100% {
+    opacity: 0;
+    transform: rotate(-45deg) scale(1.6);
+  }
+}
+
+@keyframes pet-marker-float {
+  0%, 100% {
+    transform: rotate(-45deg) translateY(0);
+  }
+  50% {
+    transform: rotate(-45deg) translateY(-4px);
+  }
+}
+
+/* Status do pet (perdido/avistado) */
+.pet-marker-status {
+  position: absolute;
+  bottom: -2px;
+  right: -2px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 2px solid white;
+  transform: rotate(45deg);
+}
+
+.pet-map-marker-lost .pet-marker-status {
+  background: #d9534f;
+}
+
+.pet-map-marker-found .pet-marker-status {
+  background: #1f8f6a;
+}
+
+/* Ajuste para o popup */
+.pet-map-popup {
+  width: 230px;
+}
+
+.pet-map-popup > img {
+  width: 100%;
+  height: 140px;
+  margin-bottom: 10px;
+  display: block;
+  object-fit: cover;
+  border-radius: 12px;
+}
+
+.pet-map-popup strong {
+  display: block;
+  margin-bottom: 3px;
+  font-size: 17px;
+}
+
+.pet-map-popup > span {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.pet-map-popup p {
+  margin: 8px 0;
+  line-height: 1.4;
+}
+
+.pet-map-popup small {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 6px;
+}
+
+.pet-map-popup .button {
+  margin-top: 12px;
+}
+
+/* Ajuste para o marcador do Leaflet */
+.leaflet-marker-icon {
+  background: transparent !important;
+  border: none !important;
+}
+
+/* Responsividade */
+@media (max-width: 600px) {
+  .pet-map-marker {
+    width: 44px !important;
+    height: 44px !important;
+  }
+  
+  .pet-map-marker-selected {
+    width: 56px !important;
+    height: 56px !important;
+  }
+  
+  .pet-map-marker-highlight {
+    width: 52px !important;
+    height: 52px !important;
+  }
+  
+  .pet-marker-placeholder {
+    font-size: 18px;
+  }
+  
+  .pulse-ring {
+    inset: -4px;
+  }
+}
+/* ========================================
+   ANIMAÇÃO DE PULSO PARA MARCADORES
+   ======================================== */
+
+/* Anel de pulsação usando sua animação */
+.pulse-ring {
+  position: absolute;
+  inset: -6px;
+  border-radius: 50% 50% 50% 12px;
+  border: 3px solid rgba(31, 143, 106, 0.6);
+  pointer-events: none;
+  animation: pulse-ring 2s ease-out infinite;
+  transform: rotate(-45deg);
+}
+
+.pulse-ring::before {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: 50% 50% 50% 12px;
+  border: 3px solid rgba(31, 143, 106, 0.3);
+  animation: pulse-ring 2s ease-out infinite 1s;
+  transform: rotate(-45deg);
+}
+
+/* Sua animação de pulso original - adaptada para o marcador */
+@keyframes pulse-ring {
+  0% {
+    transform: rotate(-45deg) scale(1);
+    opacity: 0.8;
+  }
+  100% {
+    transform: rotate(-45deg) scale(2.2);
+    opacity: 0;
+  }
+}
+
+/* Flutuação suave do marcador */
+@keyframes pet-marker-float {
+  0%, 100% {
+    transform: rotate(-45deg) translateY(0);
+  }
+  50% {
+    transform: rotate(-45deg) translateY(-4px);
+  }
+}
+
+/* Marcador selecionado com pulso */
+.pet-map-marker-selected {
+  width: 64px !important;
+  height: 64px !important;
+  border-color: #1f8f6a;
+  box-shadow: 0 8px 24px rgba(31, 143, 106, 0.4);
+  animation: pet-marker-float 2s ease-in-out infinite;
+}
+
+/* Destaque para o primeiro marcador */
+.pet-map-marker-highlight {
+  width: 60px !important;
+  height: 60px !important;
+  border-color: #f5a24a;
+  box-shadow: 0 8px 24px rgba(245, 162, 74, 0.35);
+  animation: pet-marker-float 2s ease-in-out infinite;
+}

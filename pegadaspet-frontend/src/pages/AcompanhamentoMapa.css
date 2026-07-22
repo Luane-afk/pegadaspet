@@ -1,0 +1,300 @@
+/* Estilos exclusivos do mapa de acompanhamento do Pegadas Pet */
+
+.tracking-map {
+  position: relative;
+  width: 100%;
+  height: 430px;
+  overflow: hidden;
+  border: 1px solid #dfe9e5;
+  border-radius: 22px;
+  background: #edf3f1;
+  box-shadow: 0 16px 38px rgba(24, 68, 52, 0.12);
+}
+
+.tracking-leaflet-map {
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+
+.tracking-map .leaflet-control-zoom {
+  overflow: hidden;
+  border: 0;
+  border-radius: 13px;
+  box-shadow: 0 8px 24px rgba(23, 51, 42, 0.16);
+}
+
+.tracking-map .leaflet-control-zoom a {
+  color: #145c46;
+  border-bottom-color: #dfe9e5;
+}
+
+.tracking-map .leaflet-control-attribution {
+  padding: 3px 7px;
+  background: rgba(255, 255, 255, 0.84);
+  font-size: 0.65rem;
+}
+
+.tracking-pet-marker-wrapper {
+  border: 0 !important;
+  background: transparent !important;
+}
+
+.tracking-pet-marker {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  transform-origin: center bottom;
+}
+
+.tracking-pet-marker-photo {
+  position: relative;
+  z-index: 3;
+  width: calc(100% - 6px);
+  aspect-ratio: 1;
+  overflow: hidden;
+  border: 4px solid #ffffff;
+  border-radius: 50%;
+  background: #e5f4ee;
+  box-shadow: 0 10px 25px rgba(23, 51, 42, 0.28);
+}
+
+.tracking-pet-marker-initial .tracking-pet-marker-photo {
+  box-shadow:
+    0 10px 25px rgba(23, 51, 42, 0.25),
+    0 0 0 4px rgba(20, 92, 70, 0.28);
+}
+
+.tracking-pet-marker-sighting .tracking-pet-marker-photo {
+  box-shadow:
+    0 10px 25px rgba(23, 51, 42, 0.25),
+    0 0 0 4px rgba(249, 115, 22, 0.34);
+}
+
+.tracking-pet-marker-photo img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  object-position: center;
+}
+
+.tracking-pet-marker-placeholder {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  color: #145c46;
+  font-size: 1.75rem;
+}
+
+.tracking-pet-marker-arrow {
+  position: absolute;
+  z-index: 2;
+  left: 50%;
+  bottom: 7px;
+  width: 21px;
+  height: 21px;
+  border-radius: 4px;
+  background: #ffffff;
+  transform: translateX(-50%) rotate(45deg);
+  box-shadow: 7px 7px 15px rgba(23, 51, 42, 0.14);
+}
+
+.tracking-pet-marker-initial .tracking-pet-marker-arrow {
+  background: #145c46;
+}
+
+.tracking-pet-marker-sighting .tracking-pet-marker-arrow {
+  background: #f97316;
+}
+
+.tracking-pet-marker-latest {
+  animation: tracking-marker-bounce 1.8s ease-in-out infinite;
+}
+
+.tracking-pet-marker-latest::before,
+.tracking-pet-marker-latest::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  top: 34px;
+  left: 50%;
+  width: 72px;
+  height: 72px;
+  border: 2px solid rgba(249, 115, 22, 0.58);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  animation: tracking-marker-pulse 2.2s ease-out infinite;
+}
+
+.tracking-pet-marker-latest::after {
+  animation-delay: 1.1s;
+}
+
+@keyframes tracking-marker-pulse {
+  0% {
+    opacity: 0.8;
+    transform: translate(-50%, -50%) scale(0.78);
+  }
+
+  70%,
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(1.62);
+  }
+}
+
+@keyframes tracking-marker-bounce {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+.tracking-map-legend {
+  position: absolute;
+  z-index: 500;
+  right: 15px;
+  bottom: 15px;
+  left: 15px;
+  min-height: 66px;
+  padding: 10px 13px;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  border: 1px solid rgba(223, 233, 229, 0.95);
+  border-radius: 15px;
+  background: rgba(255, 255, 255, 0.94);
+  box-shadow: 0 10px 28px rgba(23, 51, 42, 0.14);
+  backdrop-filter: blur(10px);
+}
+
+.tracking-map-legend-photo {
+  width: 42px;
+  height: 42px;
+  flex: 0 0 42px;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  border: 3px solid #ffffff;
+  border-radius: 50%;
+  color: #f97316;
+  background: #fff3e8;
+  box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.2);
+}
+
+.tracking-map-legend-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.tracking-map-legend div {
+  min-width: 0;
+  display: grid;
+  gap: 2px;
+}
+
+.tracking-map-legend strong {
+  color: #17332a;
+  font-size: 0.87rem;
+}
+
+.tracking-map-legend small,
+.tracking-route-label {
+  color: #64756f;
+  font-size: 0.72rem;
+}
+
+.tracking-route-label {
+  color: #c65c0c;
+  font-weight: 700;
+}
+
+.tracking-map .leaflet-popup-content-wrapper {
+  overflow: hidden;
+  border-radius: 16px;
+  box-shadow: 0 14px 35px rgba(23, 51, 42, 0.2);
+}
+
+.tracking-map .leaflet-popup-content {
+  margin: 0;
+  min-width: 220px;
+}
+
+.tracking-map-popup {
+  padding: 15px;
+  display: grid;
+  gap: 7px;
+}
+
+.tracking-map-popup strong {
+  color: #17332a;
+  font-size: 0.95rem;
+}
+
+.tracking-map-popup span {
+  color: #145c46;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.tracking-map-popup p {
+  margin: 0;
+  color: #53645e;
+  line-height: 1.45;
+}
+
+.tracking-map-popup-description {
+  padding-top: 8px;
+  border-top: 1px solid #edf2f0;
+  font-size: 0.8rem;
+}
+
+.tracking-map-popup small {
+  color: #74827d;
+  font-size: 0.72rem;
+}
+
+.tracking-update-description {
+  padding: 10px 12px;
+  border-left: 3px solid #f97316;
+  border-radius: 0 10px 10px 0;
+  background: #fff7ed;
+}
+
+.tracking-map-empty {
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 8px;
+  padding: 24px;
+  color: #64756f;
+  text-align: center;
+}
+
+.tracking-map-empty strong {
+  color: #17332a;
+}
+
+.tracking-map-empty p {
+  margin: 0;
+}
+
+@media (max-width: 720px) {
+  .tracking-map {
+    height: 380px;
+    border-radius: 18px;
+  }
+
+  .tracking-map-legend {
+    right: 10px;
+    bottom: 10px;
+    left: 10px;
+  }
+}
